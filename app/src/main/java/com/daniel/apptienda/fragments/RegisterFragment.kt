@@ -70,7 +70,7 @@ class RegisterFragment : Fragment() {
             viewModel.onNameChanged(text.toString())
         }
 
-        binding.etRegEmail?.doOnTextChanged { text, _, _, _ ->
+        binding.etRegEmail.doOnTextChanged { text, _, _, _ ->
             viewModel.onEmailChanged(text.toString())
         }
 
