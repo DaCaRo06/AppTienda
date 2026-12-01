@@ -6,10 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.daniel.apptienda.databinding.FragmentListScreenBinding
 import com.daniel.apptienda.recycler.ProductoAdapter
 import com.daniel.apptienda.viewmodels.ListViewModel
+import kotlinx.coroutines.launch
 
 class ListFragment : Fragment() {
 
@@ -44,8 +48,12 @@ class ListFragment : Fragment() {
         binding.rv.layoutManager = LinearLayoutManager(requireContext())
         binding.rv.adapter = adapter
 
-        viewModel.filteredProducts.observe(viewLifecycleOwner) { productos ->
-            adapter.updateList(productos)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.filteredProducts.collect { productos ->
+                    adapter.updateList(productos)
+                }
+            }
         }
     }
 

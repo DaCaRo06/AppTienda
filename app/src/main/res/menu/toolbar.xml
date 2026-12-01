@@ -26,5 +26,5 @@
                 android:title="@string/menu_subitem2"/>
         </menu>
     </item>
-    <group />
+    <group/>
 </menu>

@@ -1,9 +1,10 @@
 package com.daniel.apptienda.viewmodels
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.daniel.apptienda.recycler.Producto
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class ListViewModel : ViewModel() {
 
@@ -21,8 +22,8 @@ class ListViewModel : ViewModel() {
     // null = sin ordenar; true = ascendente; false = descendente
     private var ascending: Boolean? = null
 
-    private val _filteredProducts = MutableLiveData<List<Producto>>(productos)
-    val filteredProducts: LiveData<List<Producto>> get() = _filteredProducts
+    private val _filteredProducts = MutableStateFlow<List<Producto>>(productos)
+    val filteredProducts: StateFlow<List<Producto>> get() = _filteredProducts.asStateFlow()
 
     fun setSearchText(text: String) {
         searchText = text
