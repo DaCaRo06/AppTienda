@@ -25,6 +25,13 @@ class ListViewModel : ViewModel() {
     private val _filteredProducts = MutableStateFlow<List<Producto>>(productos)
     val filteredProducts: StateFlow<List<Producto>> get() = _filteredProducts.asStateFlow()
 
+    private val _favoriteProducts = MutableStateFlow<List<Producto>>(emptyList())
+    val favoriteProducts: StateFlow<List<Producto>> = _favoriteProducts.asStateFlow()
+
+    fun loadFavorites() {
+        _favoriteProducts.value = productos.filter { it.isFav }
+    }
+
     fun setSearchText(text: String) {
         searchText = text
         update()

@@ -103,4 +103,7 @@
     <!-- ForgotPasswordFragment -->
     <string name="recovery_email_sent">Recovery email sent</string>
 
+    <!-- fragment_fav_screen.xml -->
+    <string name="fav_empty">You have no favorites yet</string>
+
 </resources>

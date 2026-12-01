@@ -103,4 +103,6 @@
     <!-- ForgotPasswordFragment -->
     <string name="recovery_email_sent">Correo de recuperación enviado</string>
 
+    <!-- fragment_fav_screen.xml -->
+    <string name="fav_empty">Aún no tienes favoritos</string>
 </resources>
